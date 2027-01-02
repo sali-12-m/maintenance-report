@@ -14,7 +14,7 @@ export default function StatusTimeline({ history = [] }) {
     <ol className="relative space-y-6 border-l border-slate-200 pl-6">
       {history.map((entry) => (
         <li key={entry.historyId} className="relative">
-          <span className="absolute -left-[31px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-indigo-600 ring-2 ring-indigo-100" />
+          <span className="absolute -left-[31px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-[#08285e] ring-2 ring-[#dbeafe]" />
           <div className="flex flex-wrap items-center gap-2">
             {entry.oldStatus ? (
               <>

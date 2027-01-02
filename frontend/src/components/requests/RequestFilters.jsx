@@ -8,15 +8,15 @@ export default function RequestFilters({
   categories = [],
   technicians = [],
   showTechnicianFilter = false,
+  showDateFilters = true,
 }) {
   const hasActiveFilters = Boolean(
     filters.search ||
       filters.status ||
       filters.priority ||
       filters.categoryId ||
-      filters.assignedTo ||
-      filters.fromDate ||
-      filters.toDate
+      (showTechnicianFilter && filters.assignedTo) ||
+      (showDateFilters && (filters.fromDate || filters.toDate))
   );
 
   const handleField = (field) => (e) => {
@@ -121,31 +121,35 @@ export default function RequestFilters({
           </div>
         )}
 
-        <div>
-          <label htmlFor="filter-from" className="mb-1 block text-xs font-medium text-slate-600">
-            From Date
-          </label>
-          <input
-            id="filter-from"
-            type="date"
-            value={filters.fromDate}
-            onChange={handleField('fromDate')}
-            className="input-field"
-          />
-        </div>
+        {showDateFilters && (
+          <>
+            <div>
+              <label htmlFor="filter-from" className="mb-1 block text-xs font-medium text-slate-600">
+                From Date
+              </label>
+              <input
+                id="filter-from"
+                type="date"
+                value={filters.fromDate}
+                onChange={handleField('fromDate')}
+                className="input-field"
+              />
+            </div>
 
-        <div>
-          <label htmlFor="filter-to" className="mb-1 block text-xs font-medium text-slate-600">
-            To Date
-          </label>
-          <input
-            id="filter-to"
-            type="date"
-            value={filters.toDate}
-            onChange={handleField('toDate')}
-            className="input-field"
-          />
-        </div>
+            <div>
+              <label htmlFor="filter-to" className="mb-1 block text-xs font-medium text-slate-600">
+                To Date
+              </label>
+              <input
+                id="filter-to"
+                type="date"
+                value={filters.toDate}
+                onChange={handleField('toDate')}
+                className="input-field"
+              />
+            </div>
+          </>
+        )}
       </div>
 
       {hasActiveFilters && (
@@ -153,7 +157,7 @@ export default function RequestFilters({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d5bbf] hover:text-[#08285e]"
           >
             <X className="h-3.5 w-3.5" />
             Clear all filters

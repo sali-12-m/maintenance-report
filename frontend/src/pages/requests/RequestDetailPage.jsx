@@ -226,7 +226,7 @@ export default function RequestDetailPage() {
       <div className="space-y-4">
         <Link
           to="/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-[#08285e]"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Requests
         </Link>
@@ -248,13 +248,13 @@ export default function RequestDetailPage() {
         <div>
           <Link
             to="/requests"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-[#08285e]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Requests
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-bold tracking-tight text-[#08285e]">
               #{request.requestId} — {request.title}
             </h1>
           </div>
@@ -298,7 +298,7 @@ export default function RequestDetailPage() {
         {/* Main Details + Timeline */}
         <div className="space-y-6 lg:col-span-2">
           <div className="card p-6">
-            <h2 className="text-base font-semibold text-slate-900">Issue Details</h2>
+            <h2 className="text-base font-semibold text-[#08285e]">Issue Details</h2>
             <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
               {request.description}
             </p>
@@ -367,7 +367,7 @@ export default function RequestDetailPage() {
           </div>
 
           <div className="card p-6">
-            <h2 className="mb-5 text-base font-semibold text-slate-900">Status History</h2>
+            <h2 className="mb-5 text-base font-semibold text-[#08285e]">Status History</h2>
             <StatusTimeline history={history} />
           </div>
         </div>
@@ -377,7 +377,7 @@ export default function RequestDetailPage() {
           {/* Technician Actions */}
           {isAssignedTech && (
             <div className="card p-5">
-              <h2 className="text-base font-semibold text-slate-900">Technician Actions</h2>
+              <h2 className="text-base font-semibold text-[#08285e]">Technician Actions</h2>
               {request.status === 'ASSIGNED' && (
                 <div className="mt-4 space-y-3">
                   <p className="text-xs text-slate-600">
@@ -464,7 +464,7 @@ export default function RequestDetailPage() {
           {isAdmin && (
             <>
               <div className="card p-5">
-                <h2 className="text-base font-semibold text-slate-900">Assign Technician</h2>
+                <h2 className="text-base font-semibold text-[#08285e]">Assign Technician</h2>
                 {canAdminAssign ? (
                   <form onSubmit={handleAssignTechnician} className="mt-4 space-y-3">
                     <div>
@@ -515,7 +515,7 @@ export default function RequestDetailPage() {
               </div>
 
               <div className="card p-5">
-                <h2 className="text-base font-semibold text-slate-900">Update Priority</h2>
+                <h2 className="text-base font-semibold text-[#08285e]">Update Priority</h2>
                 <form onSubmit={handleUpdatePriority} className="mt-4 space-y-3">
                   <div>
                     <label htmlFor="admin-priority" className="mb-1 block text-xs font-medium text-slate-700">
@@ -545,7 +545,7 @@ export default function RequestDetailPage() {
               </div>
 
               <div className="card p-5">
-                <h2 className="text-base font-semibold text-slate-900">Change Status</h2>
+                <h2 className="text-base font-semibold text-[#08285e]">Change Status</h2>
                 <form onSubmit={handleAdminStatusUpdate} className="mt-4 space-y-3">
                   <div>
                     <label htmlFor="admin-status" className="mb-1 block text-xs font-medium text-slate-700">
@@ -613,7 +613,7 @@ export default function RequestDetailPage() {
           {/* Student / Staff Helpful Status Guide */}
           {!isAdmin && !isMaintenance && (
             <div className="card p-5">
-              <h2 className="text-base font-semibold text-slate-900">Request Lifecycle</h2>
+              <h2 className="text-base font-semibold text-[#08285e]">Request Lifecycle</h2>
               <p className="mt-1.5 text-xs text-slate-500">
                 You can edit your request while it is <strong>Pending</strong>, and cancel/delete it before a technician is assigned.
               </p>

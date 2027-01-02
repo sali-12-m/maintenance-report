@@ -22,35 +22,32 @@ import StatCard from '../../components/common/StatCard';
 import PriorityBadge from '../../components/common/PriorityBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
+import PageHeader from '../../components/common/PageHeader';
+import {
+  DonutChartCard,
+  HorizontalBarCard,
+  RoleDistributionCard,
+} from '../../components/dashboard/AdminAnalytics';
 
-function BreakdownBars({ title, items, total, colorClass = 'bg-indigo-600' }) {
-  return (
-    <div className="card p-5">
-      <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-      <div className="mt-4 space-y-3">
-        {items.map(({ label, count }) => {
-          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-          return (
-            <div key={label}>
-              <div className="mb-1 flex items-center justify-between text-xs">
-                <span className="font-medium text-slate-700">{label}</span>
-                <span className="font-semibold text-slate-900">
-                  {count} <span className="font-normal text-slate-400">({pct}%)</span>
-                </span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                <div
-                  className={`h-full rounded-full transition-all ${colorClass}`}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+const STATUS_CHART_COLORS = {
+  PENDING: '#f59e0b',
+  ASSIGNED: '#0ea5e9',
+  IN_PROGRESS: '#1d5bbf',
+  RESOLVED: '#10b981',
+  REJECTED: '#f43f5e',
+};
+
+const PRIORITY_CHART_COLORS = {
+  LOW: '#94a3b8',
+  MEDIUM: '#3b82f6',
+  HIGH: '#f97316',
+  URGENT: '#f43f5e',
+};
+
+const ROLE_CHART_COLORS = {
+  STUDENT: '#0ea5e9',
+  STAFF: '#14b8a6',
+};
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -80,45 +77,49 @@ export default function AdminDashboard() {
   }, [loadData]);
 
   const statusItems = REQUEST_STATUSES.map((key) => ({
+    key,
     label: STATUS_LABELS[key],
     count: stats?.requestsByStatus?.[key] ?? 0,
+    color: STATUS_CHART_COLORS[key],
   }));
 
   const priorityItems = PRIORITIES.map((key) => ({
+    key,
     label: PRIORITY_LABELS[key],
     count: stats?.requestsByPriority?.[key] ?? 0,
+    color: PRIORITY_CHART_COLORS[key],
   }));
 
   const categoryItems = Object.entries(stats?.requestsByCategory || {}).map(([label, count]) => ({
+    key: label,
     label,
     count,
   }));
 
-  const roleItems = Object.values(ROLES).map((key) => ({
+  const roleItems = [ROLES.STUDENT, ROLES.STAFF].map((key) => ({
+    key,
     label: ROLE_LABELS[key],
-    count: stats?.usersByRole?.[key] ?? 0,
+    count: stats?.requestsByRole?.[key] ?? 0,
+    color: ROLE_CHART_COLORS[key],
   }));
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Administrator Overview
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            System-wide maintenance analytics, triage queue, and user metrics.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/requests" className="btn-secondary">
-            Manage Requests
-          </Link>
-          <Link to="/admin/users" className="btn-primary">
-            Manage Users
-          </Link>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="ASTU Administration"
+        title="Administrator Overview"
+        subtitle="System-wide maintenance analytics, triage queue, and personnel metrics."
+        actions={
+          <>
+            <Link to="/requests" className="btn-secondary">
+              Manage Requests
+            </Link>
+            <Link to="/admin/users" className="btn-primary">
+              Manage Users
+            </Link>
+          </>
+        }
+      />
 
       <ErrorAlert message={error} onRetry={loadData} />
 
@@ -132,7 +133,7 @@ export default function AdminDashboard() {
               value={stats.totalRequests}
               subtitle="Across all campus categories"
               icon={ClipboardList}
-              tone="indigo"
+              tone="navy"
             />
             <StatCard
               title="Unassigned Pending"
@@ -157,37 +158,40 @@ export default function AdminDashboard() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <BreakdownBars
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <DonutChartCard
               title="Requests by Status"
+              subtitle="Current workflow breakdown"
               items={statusItems}
               total={stats.totalRequests}
-              colorClass="bg-indigo-600"
+              centerLabel="Requests"
             />
-            <BreakdownBars
-              title="Requests by Priority"
-              items={priorityItems}
-              total={stats.totalRequests}
-              colorClass="bg-amber-500"
-            />
-            <BreakdownBars
+            <HorizontalBarCard
               title="Requests by Category"
+              subtitle="Volume across maintenance categories"
               items={categoryItems}
               total={stats.totalRequests}
-              colorClass="bg-sky-600"
+              barColor="#1d5bbf"
             />
-            <BreakdownBars
-              title="Users by Role"
+            <RoleDistributionCard
+              title="Requests by Role"
+              subtitle="Submitted by Students and Staff"
               items={roleItems}
-              total={stats.totalUsers}
-              colorClass="bg-emerald-600"
+            />
+            <DonutChartCard
+              title="Requests by Priority"
+              subtitle="Urgency level distribution"
+              items={priorityItems}
+              total={stats.totalRequests}
+              centerLabel="Priority"
+              compact
             />
           </div>
 
           <div className="card overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-[#08285e]">
                   Unassigned Pending Requests
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -196,7 +200,7 @@ export default function AdminDashboard() {
               </div>
               <Link
                 to="/requests?status=PENDING"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#1d5bbf] hover:text-[#08285e]"
               >
                 View all pending <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -212,10 +216,10 @@ export default function AdminDashboard() {
                   <Link
                     key={req.requestId}
                     to={`/requests/${req.requestId}`}
-                    className="flex flex-col gap-2 px-5 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-2 px-5 py-3.5 transition-colors hover:bg-[#f4f7fc] sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-900">
+                      <p className="truncate text-sm font-semibold text-[#08285e]">
                         #{req.requestId} — {req.title}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
@@ -225,7 +229,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       <PriorityBadge priority={req.priority} />
-                      <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                      <span className="rounded-lg bg-[#e8f0fc] px-2.5 py-1 text-xs font-semibold text-[#08285e]">
                         Assign
                       </span>
                     </div>

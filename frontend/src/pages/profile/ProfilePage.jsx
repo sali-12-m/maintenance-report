@@ -3,10 +3,12 @@ import { KeyRound, Save, UserCircle } from 'lucide-react';
 import { profileApi } from '../../api/profileApi';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { ROLES } from '../../utils/constants';
 import { formatDateTime, getErrorMessage } from '../../utils/formatters';
 import RoleBadge from '../../components/common/RoleBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
+import PageHeader from '../../components/common/PageHeader';
 
 export default function ProfilePage() {
   const { updateUserState } = useAuth();
@@ -104,36 +106,42 @@ export default function ProfilePage() {
     return <ErrorAlert message={loadError || 'Unable to load profile.'} onRetry={loadProfile} />;
   }
 
+  const isAdmin = profile.role === ROLES.ADMIN;
+  const hideProfileDates = isAdmin || profile.role === ROLES.STUDENT;
+
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">My Profile</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Manage your contact details and account password.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Account Settings"
+        title="My Profile"
+        subtitle="Manage your contact details and account password."
+      />
 
-      <div className="card p-6">
-        <div className="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-              <UserCircle className="h-7 w-7" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-semibold text-slate-900">{profile.fullName}</h2>
-                <RoleBadge role={profile.role} />
+      <div className="card overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#08285e] via-[#1d5bbf] to-[#08285e]" />
+        <div className="p-6">
+          <div className="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e8f0fc] text-[#08285e]">
+                <UserCircle className="h-7 w-7" />
               </div>
-              <p className="text-sm text-slate-500">{profile.email}</p>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-lg font-semibold text-[#08285e]">{profile.fullName}</h2>
+                  <RoleBadge role={profile.role} />
+                </div>
+                <p className="text-sm text-slate-500">{profile.email}</p>
+              </div>
             </div>
+            {!hideProfileDates && (
+              <div className="text-xs text-slate-500">
+                <div>Member since: {formatDateTime(profile.createdAt)}</div>
+                <div>Last updated: {formatDateTime(profile.updatedAt)}</div>
+              </div>
+            )}
           </div>
-          <div className="text-xs text-slate-500">
-            <div>Member since: {formatDateTime(profile.createdAt)}</div>
-            <div>Last updated: {formatDateTime(profile.updatedAt)}</div>
-          </div>
-        </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-6">
           <ErrorAlert message={saveError} />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -162,7 +170,7 @@ export default function ProfilePage() {
                 maxLength={20}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+1 (555) 234-5678"
+                placeholder={isAdmin ? '+251912335411' : '+1 (555) 234-5678'}
                 className="input-field"
               />
             </div>
@@ -181,8 +189,8 @@ export default function ProfilePage() {
 
           <div className="border-t border-slate-100 pt-6">
             <div className="mb-4 flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-slate-500" />
-              <h3 className="text-sm font-semibold text-slate-900">
+              <KeyRound className="h-4 w-4 text-[#1d5bbf]" />
+              <h3 className="text-sm font-semibold text-[#08285e]">
                 Change Password <span className="font-normal text-slate-400">(optional)</span>
               </h3>
             </div>
@@ -252,6 +260,7 @@ export default function ProfilePage() {
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   );

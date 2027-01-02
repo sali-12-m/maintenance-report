@@ -40,9 +40,7 @@ export default function App() {
 
                   <Route
                     element={
-                      <ProtectedRoute
-                        allowedRoles={[ROLES.STUDENT, ROLES.STAFF, ROLES.ADMIN]}
-                      />
+                      <ProtectedRoute allowedRoles={[ROLES.STUDENT, ROLES.STAFF]} />
                     }
                   >
                     <Route path="/requests/new" element={<NewRequestPage />} />

@@ -8,14 +8,13 @@ import {
   Users,
   FolderKanban,
   History,
-  Wrench,
   LogOut,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
-import { ROLES } from '../../utils/constants';
-import RoleBadge from '../common/RoleBadge';
+import { ROLES, ROLE_LABELS } from '../../utils/constants';
+import { AstuLogo } from '../common/AstuBrand';
 
 export default function Sidebar({ open, onClose, onLogout }) {
   const { user } = useAuth();
@@ -34,7 +33,7 @@ export default function Sidebar({ open, onClose, onLogout }) {
       label: isAdmin ? 'All Requests' : isMaintenance ? 'Assigned Tasks' : 'My Requests',
       icon: ClipboardList,
     },
-    ...(isReporter || isAdmin
+    ...(isReporter
       ? [{ to: '/requests/new', label: 'Submit Request', icon: PlusCircle }]
       : []),
     ...(isMaintenance
@@ -56,41 +55,43 @@ export default function Sidebar({ open, onClose, onLogout }) {
   ];
 
   const linkClass = ({ isActive }) =>
-    `flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+    `group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
       isActive
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        ? 'bg-white text-[#08285e] shadow-sm font-semibold'
+        : 'text-blue-100/85 hover:bg-white/10 hover:text-white'
     }`;
 
   return (
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-[#041636]/60 backdrop-blur-sm lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-gradient-to-b from-[#061f4a] via-[#08285e] to-[#0a2f6e] text-white shadow-xl transition-transform duration-200 lg:static lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-              <Wrench className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="block text-sm font-bold tracking-tight text-slate-900">CMRMS</span>
-              <span className="block text-[11px] font-medium text-slate-500">Campus Maintenance</span>
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+          <div className="flex items-center gap-3">
+            <AstuLogo className="h-10 w-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]" />
+            <div className="min-w-0">
+              <span className="block text-sm font-extrabold tracking-wide text-white">
+                ASTU
+              </span>
+              <span className="block truncate text-[11px] font-medium text-blue-200/85">
+                CMRMS Portal
+              </span>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:hidden"
+            className="rounded-lg p-1.5 text-blue-200 hover:bg-white/10 hover:text-white lg:hidden"
             aria-label="Close navigation menu"
           >
             <X className="h-5 w-5" />
@@ -108,32 +109,50 @@ export default function Sidebar({ open, onClose, onLogout }) {
                 onClick={onClose}
                 className={linkClass}
               >
-                <span className="flex items-center gap-3">
-                  <Icon className="h-[18px] w-[18px] shrink-0" />
-                  <span>{item.label}</span>
-                </span>
-                {item.badge != null && (
-                  <span className="inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-indigo-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">
-                    {item.badge > 99 ? '99+' : item.badge}
-                  </span>
+                {({ isActive }) => (
+                  <>
+                    <span className="flex items-center gap-3">
+                      <Icon
+                        className={`h-[18px] w-[18px] shrink-0 transition-colors ${
+                          isActive
+                            ? 'text-[#1d5bbf]'
+                            : 'text-blue-200/80 group-hover:text-white'
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                    </span>
+                    {item.badge != null && (
+                      <span
+                        className={`inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
+                          isActive
+                            ? 'bg-[#08285e] text-white'
+                            : 'bg-[#2f7bf6] text-white'
+                        }`}
+                      >
+                        {item.badge > 99 ? '99+' : item.badge}
+                      </span>
+                    )}
+                  </>
                 )}
               </NavLink>
             );
           })}
         </nav>
 
-        <div className="border-t border-slate-200 p-4">
-          <div className="mb-3 rounded-xl bg-slate-50 p-3">
+        <div className="border-t border-white/10 p-4">
+          <div className="mb-3 rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-sm">
             <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-sm font-semibold text-slate-900">{user.fullName}</p>
-              <RoleBadge role={user.role} />
+              <p className="truncate text-sm font-semibold text-white">{user.fullName}</p>
+              <span className="shrink-0 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-100">
+                {ROLE_LABELS[user.role] || user.role}
+              </span>
             </div>
-            <p className="mt-0.5 truncate text-xs text-slate-500">{user.email}</p>
+            <p className="mt-0.5 truncate text-xs text-blue-200/80">{user.email}</p>
           </div>
           <button
             type="button"
             onClick={onLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-blue-50 transition-colors hover:border-rose-300/40 hover:bg-rose-500/20 hover:text-white"
           >
             <LogOut className="h-4 w-4" />
             <span>Sign out</span>

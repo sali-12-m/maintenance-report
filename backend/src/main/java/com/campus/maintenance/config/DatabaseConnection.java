@@ -25,6 +25,14 @@ public class DatabaseConnection {
     private static final String DB_URL =
             "jdbc:postgresql://" + DB_HOST + ":" + DB_PORT + "/" + DB_NAME;
 
+    static {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError("PostgreSQL JDBC Driver not found: " + e.getMessage());
+        }
+    }
+
     private DatabaseConnection() {
         // Prevent object creation.
     }

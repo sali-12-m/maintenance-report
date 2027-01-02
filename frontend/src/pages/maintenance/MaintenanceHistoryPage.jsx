@@ -8,6 +8,7 @@ import StatusBadge from '../../components/common/StatusBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
 import EmptyState from '../../components/common/EmptyState';
+import PageHeader from '../../components/common/PageHeader';
 
 export default function MaintenanceHistoryPage() {
   const [history, setHistory] = useState([]);
@@ -33,14 +34,11 @@ export default function MaintenanceHistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Assigned Work History
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Complete status audit trail for all maintenance requests assigned to you.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="ASTU Facilities Team"
+        title="Assigned Work History"
+        subtitle="Complete status audit trail for all maintenance requests assigned to you."
+      />
 
       <ErrorAlert message={error} onRetry={loadHistory} />
 
@@ -57,13 +55,13 @@ export default function MaintenanceHistoryPage() {
           {history.map((item) => (
             <div
               key={item.historyId}
-              className="flex flex-col gap-3 p-5 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 p-5 transition-colors hover:bg-[#f4f7fc]/70 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     to={`/requests/${item.requestId}`}
-                    className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="text-sm font-semibold text-[#1d5bbf] hover:text-[#08285e]"
                   >
                     Request #{item.requestId}
                   </Link>

@@ -6,6 +6,7 @@ import { getErrorMessage } from '../../utils/formatters';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
 import EmptyState from '../../components/common/EmptyState';
+import PageHeader from '../../components/common/PageHeader';
 
 export default function AdminCategoriesPage() {
   const toast = useToast();
@@ -65,30 +66,27 @@ export default function AdminCategoriesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Maintenance Categories
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            View existing campus maintenance categories and add new ones for reporters.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setFormError('');
-            setModalOpen(true);
-          }}
-          className="btn-primary self-start sm:self-auto"
-        >
-          <Plus className="h-4 w-4" />
-          New Category
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="ASTU Administration"
+        title="Maintenance Categories"
+        subtitle="View existing campus maintenance categories and add new ones for reporters."
+        actions={
+          <button
+            type="button"
+            onClick={() => {
+              setFormError('');
+              setModalOpen(true);
+            }}
+            className="btn-primary"
+          >
+            <Plus className="h-4 w-4" />
+            New Category
+          </button>
+        }
+      />
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3.5 text-xs text-slate-600">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white p-3.5 text-xs text-slate-600 shadow-sm">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1d5bbf]" />
         <span>
           Categories support listing and creation via the backend API. Category editing and deactivation are not exposed in the current backend service.
         </span>
@@ -110,7 +108,7 @@ export default function AdminCategoriesPage() {
             <div key={cat.categoryId} className="card flex flex-col justify-between p-5">
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-base font-semibold text-slate-900">{cat.categoryName}</h2>
+                  <h2 className="text-base font-semibold text-[#08285e]">{cat.categoryName}</h2>
                   <span
                     className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${
                       cat.isActive
@@ -132,10 +130,10 @@ export default function AdminCategoriesPage() {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#061a3c]/55 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <h2 className="text-lg font-semibold text-slate-900">Create Category</h2>
+              <h2 className="text-lg font-semibold text-[#08285e]">Create Category</h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}

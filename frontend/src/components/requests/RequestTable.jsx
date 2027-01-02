@@ -17,7 +17,7 @@ export default function RequestTable({
       {/* Desktop Table */}
       <div className="hidden overflow-x-auto md:block">
         <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <thead className="bg-[#f4f7fc] text-xs font-semibold uppercase tracking-wider text-[#08285e]/75">
             <tr>
               <th className="px-4 py-3.5">Request</th>
               <th className="px-4 py-3.5">Category</th>
@@ -37,11 +37,11 @@ export default function RequestTable({
                 isOwner && req.status === 'PENDING' && req.assignedTo == null && Boolean(onDelete);
 
               return (
-                <tr key={req.requestId} className="transition-colors hover:bg-slate-50/70">
+                <tr key={req.requestId} className="transition-colors hover:bg-[#f4f7fc]/70">
                   <td className="px-4 py-3.5">
                     <Link
                       to={`/requests/${req.requestId}`}
-                      className="font-semibold text-slate-900 hover:text-indigo-600"
+                      className="font-semibold text-[#08285e] hover:text-[#1d5bbf]"
                     >
                       #{req.requestId} — {req.title}
                     </Link>
@@ -63,7 +63,7 @@ export default function RequestTable({
                     <td className="whitespace-nowrap px-4 py-3.5 text-slate-700">
                       {req.assignedToName ? (
                         <span className="inline-flex items-center gap-1.5 text-slate-800">
-                          <UserCheck className="h-3.5 w-3.5 text-indigo-500" />
+                          <UserCheck className="h-3.5 w-3.5 text-[#1d5bbf]" />
                           {req.assignedToName}
                         </span>
                       ) : (
@@ -84,7 +84,7 @@ export default function RequestTable({
                     <div className="inline-flex items-center gap-1.5">
                       <Link
                         to={`/requests/${req.requestId}`}
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600"
+                        className="rounded-lg p-1.5 text-slate-500 hover:bg-[#e8f0fc] hover:text-[#08285e]"
                         title="View details"
                       >
                         <Eye className="h-4 w-4" />
@@ -132,7 +132,7 @@ export default function RequestTable({
                 <div>
                   <Link
                     to={`/requests/${req.requestId}`}
-                    className="text-sm font-semibold text-slate-900 hover:text-indigo-600"
+                    className="text-sm font-semibold text-[#08285e] hover:text-[#1d5bbf]"
                   >
                     #{req.requestId} — {req.title}
                   </Link>

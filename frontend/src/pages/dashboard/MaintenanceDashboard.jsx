@@ -17,6 +17,7 @@ import PriorityBadge from '../../components/common/PriorityBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
 import EmptyState from '../../components/common/EmptyState';
+import PageHeader from '../../components/common/PageHeader';
 
 export default function MaintenanceDashboard() {
   const { user } = useAuth();
@@ -62,20 +63,17 @@ export default function MaintenanceDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Technician Workspace
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Welcome, {user.fullName}. Manage your assigned campus repair jobs and update progress.
-          </p>
-        </div>
-        <Link to="/requests" className="btn-primary self-start sm:self-auto">
-          <ClipboardList className="h-4 w-4" />
-          View All Assigned Tasks
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow="ASTU Facilities Team"
+        title="Technician Workspace"
+        subtitle={`Welcome, ${user.fullName}. Manage your assigned campus repair jobs and update progress.`}
+        actions={
+          <Link to="/requests" className="btn-primary">
+            <ClipboardList className="h-4 w-4" />
+            View All Assigned Tasks
+          </Link>
+        }
+      />
 
       <ErrorAlert message={error} onRetry={loadData} />
 
@@ -118,10 +116,10 @@ export default function MaintenanceDashboard() {
             <div className="lg:col-span-2">
               <div className="card overflow-hidden">
                 <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-                  <h2 className="text-base font-semibold text-slate-900">Active Work Queue</h2>
+                  <h2 className="text-base font-semibold text-[#08285e]">Active Work Queue</h2>
                   <Link
                     to="/requests"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#1d5bbf] hover:text-[#08285e]"
                   >
                     All tasks <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -141,10 +139,10 @@ export default function MaintenanceDashboard() {
                       <Link
                         key={req.requestId}
                         to={`/requests/${req.requestId}`}
-                        className="flex flex-col gap-2 px-5 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-2 px-5 py-4 transition-colors hover:bg-[#f4f7fc] sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-slate-900">
+                          <p className="truncate text-sm font-semibold text-[#08285e]">
                             #{req.requestId} — {req.title}
                           </p>
                           <p className="mt-0.5 text-xs text-slate-500">
@@ -165,10 +163,10 @@ export default function MaintenanceDashboard() {
             <div>
               <div className="card overflow-hidden">
                 <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-                  <h2 className="text-base font-semibold text-slate-900">Recent Status History</h2>
+                  <h2 className="text-base font-semibold text-[#08285e]">Recent Status History</h2>
                   <Link
                     to="/maintenance/history"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#1d5bbf] hover:text-[#08285e]"
                   >
                     Full log <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -184,10 +182,10 @@ export default function MaintenanceDashboard() {
                       <Link
                         key={item.historyId}
                         to={`/requests/${item.requestId}`}
-                        className="block px-5 py-3.5 transition-colors hover:bg-slate-50"
+                        className="block px-5 py-3.5 transition-colors hover:bg-[#f4f7fc]"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-indigo-600">
+                          <span className="text-xs font-semibold text-[#1d5bbf]">
                             Request #{item.requestId}
                           </span>
                           <StatusBadge status={item.newStatus} />

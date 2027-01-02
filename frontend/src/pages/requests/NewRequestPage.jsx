@@ -88,12 +88,15 @@ export default function NewRequestPage() {
       <div>
         <Link
           to="/requests"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-[#08285e]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Requests
         </Link>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
+        <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-[#1d5bbf]">
+          ASTU Maintenance Portal
+        </p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#08285e]">
           Submit Maintenance Request
         </h1>
         <p className="mt-1 text-sm text-slate-500">

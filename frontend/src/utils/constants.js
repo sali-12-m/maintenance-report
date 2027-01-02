@@ -16,7 +16,7 @@ export const ROLE_STYLES = {
   STUDENT: 'bg-sky-50 text-sky-700 ring-sky-600/20',
   STAFF: 'bg-teal-50 text-teal-700 ring-teal-600/20',
   MAINTENANCE: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-  ADMIN: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20',
+  ADMIN: 'bg-[#e8f0fc] text-[#08285e] ring-[#1d5bbf]/20',
 };
 
 export const REQUEST_STATUSES = ['PENDING', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'REJECTED'];
@@ -32,7 +32,7 @@ export const STATUS_LABELS = {
 export const STATUS_STYLES = {
   PENDING: 'bg-amber-50 text-amber-700 ring-amber-600/20',
   ASSIGNED: 'bg-sky-50 text-sky-700 ring-sky-600/20',
-  IN_PROGRESS: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20',
+  IN_PROGRESS: 'bg-[#e8f0fc] text-[#1d5bbf] ring-[#1d5bbf]/25',
   RESOLVED: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
   REJECTED: 'bg-rose-50 text-rose-700 ring-rose-600/20',
 };

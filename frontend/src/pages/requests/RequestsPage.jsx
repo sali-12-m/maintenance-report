@@ -16,6 +16,7 @@ import ConfirmModal from '../../components/common/ConfirmModal';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
 import EmptyState from '../../components/common/EmptyState';
+import PageHeader from '../../components/common/PageHeader';
 
 const createInitialFilters = (statusParam = '') => ({
   search: '',
@@ -34,7 +35,7 @@ export default function RequestsPage() {
 
   const isMaintenance = user?.role === ROLES.MAINTENANCE;
   const isAdmin = user?.role === ROLES.ADMIN;
-  const canCreate = !isMaintenance;
+  const canCreate = user?.role === ROLES.STUDENT || user?.role === ROLES.STAFF;
 
   const [filters, setFilters] = useState(() =>
     createInitialFilters(searchParams.get('status') || '')
@@ -166,22 +167,25 @@ export default function RequestsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">{pageTitle}</h1>
-          <p className="mt-1 text-sm text-slate-500">{pageSubtitle}</p>
-        </div>
-        {canCreate && (
-          <button
-            type="button"
-            onClick={handleOpenCreate}
-            className="btn-primary self-start sm:self-auto"
-          >
-            <Plus className="h-4 w-4" />
-            Submit Request
-          </button>
-        )}
-      </div>
+      <PageHeader
+        eyebrow={
+          isAdmin
+            ? 'ASTU Administration'
+            : isMaintenance
+              ? 'ASTU Facilities Team'
+              : 'ASTU Maintenance Portal'
+        }
+        title={pageTitle}
+        subtitle={pageSubtitle}
+        actions={
+          canCreate ? (
+            <button type="button" onClick={handleOpenCreate} className="btn-primary">
+              <Plus className="h-4 w-4" />
+              Submit Request
+            </button>
+          ) : null
+        }
+      />
 
       <RequestFilters
         filters={filters}
@@ -190,6 +194,7 @@ export default function RequestsPage() {
         categories={categories}
         technicians={technicians}
         showTechnicianFilter={isAdmin}
+        showDateFilters={!isAdmin}
       />
 
       <ErrorAlert message={error} onRetry={loadRequests} />
@@ -202,7 +207,9 @@ export default function RequestsPage() {
           description={
             canCreate
               ? 'Try adjusting your filters or submit a new campus maintenance request.'
-              : 'No assigned requests match your current filter selection.'
+              : isAdmin
+                ? 'No maintenance requests match your current filter selection.'
+                : 'No assigned requests match your current filter selection.'
           }
           action={
             canCreate ? (

@@ -54,7 +54,7 @@ export function ToastProvider({ children }) {
               ? 'text-emerald-600'
               : item.type === 'error'
                 ? 'text-rose-600'
-                : 'text-indigo-600';
+                : 'text-[#1d5bbf]';
 
           return (
             <div

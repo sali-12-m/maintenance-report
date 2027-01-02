@@ -6,6 +6,7 @@ import { useToast } from '../../context/ToastContext';
 import { formatDateTime, formatRelativeTime, getErrorMessage } from '../../utils/formatters';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
+import PageHeader from '../../components/common/PageHeader';
 
 export default function NotificationsPage() {
   const {
@@ -61,47 +62,45 @@ export default function NotificationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Notifications</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Stay updated on request assignments, status transitions, and system alerts.
-          </p>
-        </div>
+      <PageHeader
+        eyebrow="Activity Inbox"
+        title="Notifications"
+        subtitle="Stay updated on request assignments, status transitions, and system alerts."
+        actions={
+          <>
+            <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1">
+              <button
+                type="button"
+                onClick={() => setUnreadOnly(false)}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  !unreadOnly ? 'bg-[#08285e] text-white' : 'text-slate-600 hover:text-[#08285e]'
+                }`}
+              >
+                All
+              </button>
+              <button
+                type="button"
+                onClick={() => setUnreadOnly(true)}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  unreadOnly ? 'bg-[#08285e] text-white' : 'text-slate-600 hover:text-[#08285e]'
+                }`}
+              >
+                Unread {unreadCount > 0 ? `(${unreadCount})` : ''}
+              </button>
+            </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1">
             <button
               type="button"
-              onClick={() => setUnreadOnly(false)}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                !unreadOnly ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900'
-              }`}
+              onClick={handleMarkAllRead}
+              disabled={markingAll || unreadCount === 0}
+              className="btn-secondary text-xs"
             >
-              All
+              <CheckCheck className="h-4 w-4" />
+              {markingAll ? 'Updating...' : 'Mark all read'}
             </button>
-            <button
-              type="button"
-              onClick={() => setUnreadOnly(true)}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                unreadOnly ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Unread {unreadCount > 0 ? `(${unreadCount})` : ''}
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleMarkAllRead}
-            disabled={markingAll || unreadCount === 0}
-            className="btn-secondary text-xs"
-          >
-            <CheckCheck className="h-4 w-4" />
-            {markingAll ? 'Updating...' : 'Mark all read'}
-          </button>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {loading && notifications.length === 0 ? (
         <LoadingSpinner label="Loading notifications..." />
@@ -121,19 +120,19 @@ export default function NotificationsPage() {
             <div
               key={item.notificationId}
               className={`flex flex-col gap-3 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${
-                !item.isRead ? 'bg-indigo-50/40' : 'bg-white'
+                !item.isRead ? 'bg-[#eff5ff]/60' : 'bg-white'
               }`}
             >
               <div className="flex items-start gap-3">
                 <span
                   className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${
-                    item.isRead ? 'bg-slate-200' : 'bg-indigo-600'
+                    item.isRead ? 'bg-slate-200' : 'bg-[#1d5bbf]'
                   }`}
                 />
                 <div>
                   <p
                     className={`text-sm ${
-                      item.isRead ? 'text-slate-700' : 'font-semibold text-slate-900'
+                      item.isRead ? 'text-slate-700' : 'font-semibold text-[#08285e]'
                     }`}
                   >
                     {item.message}

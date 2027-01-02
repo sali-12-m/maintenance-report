@@ -10,6 +10,7 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorAlert from '../../components/common/ErrorAlert';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
+import PageHeader from '../../components/common/PageHeader';
 
 function UserFormModal({ open, initialUser, currentAdminId, onSubmit, onClose }) {
   const isEditing = Boolean(initialUser);
@@ -95,10 +96,10 @@ function UserFormModal({ open, initialUser, currentAdminId, onSubmit, onClose })
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#061a3c]/55 p-4 backdrop-blur-sm">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-[#08285e]">
             {isEditing ? `Edit User — ${initialUser.fullName}` : 'Create New User'}
           </h2>
           <button
@@ -206,7 +207,7 @@ function UserFormModal({ open, initialUser, currentAdminId, onSubmit, onClose })
               checked={form.isActive}
               onChange={handleChange('isActive')}
               disabled={isSelf}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="h-4 w-4 rounded border-slate-300 text-[#08285e] focus:ring-[#1d5bbf]"
             />
             <span>Account is active</span>
           </label>
@@ -305,25 +306,24 @@ export default function AdminUsersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">User Management</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Create maintenance technicians, staff, students, and administrators, or manage account status.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setEditingUser(null);
-            setModalOpen(true);
-          }}
-          className="btn-primary self-start sm:self-auto"
-        >
-          <Plus className="h-4 w-4" />
-          Add User
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="ASTU Administration"
+        title="User Management"
+        subtitle="Create maintenance technicians, staff, students, and administrators, or manage account status."
+        actions={
+          <button
+            type="button"
+            onClick={() => {
+              setEditingUser(null);
+              setModalOpen(true);
+            }}
+            className="btn-primary"
+          >
+            <Plus className="h-4 w-4" />
+            Add User
+          </button>
+        }
+      />
 
       {/* Filters */}
       <div className="card p-4">
@@ -396,7 +396,7 @@ export default function AdminUsersPage() {
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <thead className="bg-[#f4f7fc] text-xs font-semibold uppercase tracking-wider text-[#08285e]/75">
                 <tr>
                   <th className="px-4 py-3.5">User</th>
                   <th className="px-4 py-3.5">Phone</th>
@@ -410,12 +410,12 @@ export default function AdminUsersPage() {
                 {users.map((u) => {
                   const isSelf = u.userId === currentUser?.userId;
                   return (
-                    <tr key={u.userId} className="hover:bg-slate-50/70">
+                    <tr key={u.userId} className="transition-colors hover:bg-[#f4f7fc]/70">
                       <td className="px-4 py-3.5">
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-[#08285e]">
                           {u.fullName}{' '}
                           {isSelf && (
-                            <span className="ml-1 text-xs font-normal text-indigo-600">(You)</span>
+                            <span className="ml-1 text-xs font-semibold text-[#1d5bbf]">(You)</span>
                           )}
                         </div>
                         <div className="text-xs text-slate-500">{u.email}</div>
@@ -448,7 +448,7 @@ export default function AdminUsersPage() {
                               setEditingUser(u);
                               setModalOpen(true);
                             }}
-                            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600"
+                            className="rounded-lg p-1.5 text-slate-500 hover:bg-[#e8f0fc] hover:text-[#08285e]"
                             title="Edit user"
                           >
                             <Pencil className="h-4 w-4" />
